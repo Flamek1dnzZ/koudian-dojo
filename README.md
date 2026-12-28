@@ -1,16 +1,16 @@
 # 扣点研习室 · Koudian Dojo
 
-**山西扣点麻将的离线练习与复盘工具**　·　v0.2.0-alpha.1　·　Windows / Python
+## [⬇ 直接下载 Windows x64 版 EXE（38.5 MB）](https://github.com/Flamek1dnzZ/koudian-dojo/releases/download/v0.2.0-alpha.1/KoudianDojo-v0.2.0-alpha.1-windows-x64.exe)
 
-[下载 Windows x64 单文件版](https://github.com/Flamek1dnzZ/koudian-dojo/releases/download/v0.2.0-alpha.1/KoudianDojo-v0.2.0-alpha.1-windows-x64.exe)　·　[版本说明与 SHA-256](https://github.com/Flamek1dnzZ/koudian-dojo/releases/tag/v0.2.0-alpha.1)
+**双击运行，免装 Python，支持离线练习。** 测试版尚未签名。 [v0.2.0-alpha.1 版本说明与 SHA-256](https://github.com/Flamek1dnzZ/koudian-dojo/releases/tag/v0.2.0-alpha.1)
 
-下载 EXE 后双击打开，免装 Python。这个测试版尚未进行 Windows 代码签名。mac 风格指界面设计，当前提供 Windows 版本。
+扣点研习室是一款山西扣点麻将练习与复盘工具。你可以从 16,758 道题中挑选局面，也可以手动录入自己打过的一手牌。
 
 打四筒能进 32 张，打六万能进 38 张。上家刚报听，你愿意用这 6 张进张换一次更稳的出牌吗？
 
 在扣点研习室，你先自己选牌，再看两种打法各自能摸什么、摸到后怎么打、最后能听什么。把同一手牌里的上家改成未听，再算一次，就能看出防守对选择有多大影响。
 
-![攻防取舍练习，点击手牌作答](docs/mac-preview-start.png)
+![新版完整牌桌，查看三家牌河和听牌状态，点击手牌作答](docs/studio-table.png)
 
 ## 三分钟试一题
 
@@ -31,11 +31,23 @@
 
 上家打过九万，仍可能从七八九万中拆出九万，留下七八万听六九万。推演命中次数用来比较风险，不能直接换算成实战点炮率。
 
-![同一手牌中四筒与六万的逐项分析](docs/route-review.png)
+![进张与风险详解，比较四筒与六万的进张来源和点炮风险](docs/studio-analysis.png)
 
 </details>
 
-## 本地运行
+## 同一手牌，沿两条路线试打
+
+答题后点「同牌序推演」，选一张牌让两条路线同时摸到。试着摸三筒，看哪条路线能先听牌。你可以撤回这次摸牌，换一张再试。
+
+![同牌序推演，两条路线和每种牌的未见张数](docs/studio-draws.png)
+
+## 按自己的薄弱项练习
+
+在「分级题库」里选择难度、知识点和范围，每组最多 10 题。完成后可以到「错题重练」再做一次，或从「复盘记录」回看当时的选择。
+
+![分级题库，按难度、知识点和做题记录筛选](docs/studio-bank.png)
+
+## 从源码运行
 
 如需从源码运行，建议安装 64 位 Python 3.11 或 3.12，保留安装器中的 Tcl/Tk 和 Python Launcher。下载并解压源码，或用 Git 克隆项目。进入项目目录，在 PowerShell 运行以下命令。
 
