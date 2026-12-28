@@ -1,0 +1,250 @@
+{
+  "B-60": {
+    "scene": "牌桌",
+    "hand": "4m5m6m8m9m2s3s4s5s6s6s",
+    "groups": "111s",
+    "locked": false,
+    "opened": [
+      0,
+      1,
+      2
+    ],
+    "exposed": [
+      "",
+      "5555p",
+      "333s666m"
+    ],
+    "rivers": [
+      "6s8m7p3p3p3p",
+      "2z2m4z1p5m5s",
+      "8m6z9p8p8p3z"
+    ],
+    "public": "5m8p6z3m4z2s",
+    "offer": "",
+    "ready": [
+      true,
+      null,
+      true
+    ],
+    "wall": 55,
+    "source": null,
+    "hu": false
+  },
+  "B-21": {
+    "scene": "牌桌",
+    "hand": "4m5m6m8m9m1s1s2s2s3s4s5s6s3m",
+    "groups": "",
+    "locked": false,
+    "opened": [
+      0,
+      1,
+      1
+    ],
+    "exposed": [
+      "",
+      "5555p",
+      "333s"
+    ],
+    "rivers": [
+      "6s8m7p3p",
+      "2z2m4z1p",
+      "8m6z9p8p"
+    ],
+    "public": "5m8p6z",
+    "offer": "",
+    "ready": [
+      null,
+      null,
+      null
+    ],
+    "wall": 67,
+    "source": null,
+    "hu": false
+  },
+  "B-5": {
+    "scene": "牌桌",
+    "hand": "4m5m6m9m1s1s2s2s3s4s5s6s6z8m",
+    "groups": "",
+    "locked": false,
+    "opened": [
+      0,
+      1,
+      0
+    ],
+    "exposed": [
+      "",
+      "5555p",
+      ""
+    ],
+    "rivers": [
+      "6s7p",
+      "2z2m4z",
+      "8m6z"
+    ],
+    "public": "5m8p",
+    "offer": "",
+    "ready": [
+      null,
+      null,
+      null
+    ],
+    "wall": 72,
+    "source": null,
+    "hu": false
+  },
+  "B-31": {
+    "scene": "牌桌",
+    "hand": "4m5m6m8m9m1s1s2s2s3s4s5s6s4z",
+    "groups": "",
+    "locked": false,
+    "opened": [
+      0,
+      1,
+      1
+    ],
+    "exposed": [
+      "",
+      "5555p",
+      "333s"
+    ],
+    "rivers": [
+      "6s8m7p3p",
+      "2z2m4z1p5m",
+      "8m6z9p8p8p"
+    ],
+    "public": "5m8p6z3m",
+    "offer": "",
+    "ready": [
+      null,
+      null,
+      null
+    ],
+    "wall": 63,
+    "source": null,
+    "hu": false
+  },
+  "B-40": {
+    "scene": "牌桌",
+    "hand": "4m5m6m8m9m1s1s2s2s3s4s5s6s6m",
+    "groups": "",
+    "locked": false,
+    "opened": [
+      0,
+      1,
+      1
+    ],
+    "exposed": [
+      "",
+      "5555p",
+      "333s"
+    ],
+    "rivers": [
+      "6s8m7p3p3p",
+      "2z2m4z1p5m5s",
+      "8m6z9p8p8p3z"
+    ],
+    "public": "5m8p6z3m4z",
+    "offer": "",
+    "ready": [
+      null,
+      null,
+      null
+    ],
+    "wall": null,
+    "source": null,
+    "hu": false
+  },
+  "B-55": {
+    "scene": "牌桌",
+    "hand": "4m5m6m8m9m1s1s2s2s3s4s5s6s6s",
+    "groups": "",
+    "locked": false,
+    "opened": [
+      0,
+      1,
+      2
+    ],
+    "exposed": [
+      "",
+      "5555p",
+      "333s666m"
+    ],
+    "rivers": [
+      "6s8m7p3p3p3p",
+      "2z2m4z1p5m5s",
+      "8m6z9p8p8p3z"
+    ],
+    "public": "5m8p6z3m4z",
+    "offer": "",
+    "ready": [
+      true,
+      null,
+      true
+    ],
+    "wall": null,
+    "source": null,
+    "hu": false
+  },
+  "B-59": {
+    "scene": "牌桌",
+    "hand": "4m5m6m8m9m1s1s2s3s4s5s6s6s",
+    "groups": "",
+    "locked": false,
+    "opened": [
+      0,
+      1,
+      2
+    ],
+    "exposed": [
+      "",
+      "5555p",
+      "333s666m"
+    ],
+    "rivers": [
+      "6s8m7p3p3p3p",
+      "2z2m4z1p5m5s",
+      "8m6z9p8p8p3z"
+    ],
+    "public": "5m8p6z3m4z2s",
+    "offer": "1s",
+    "ready": [
+      true,
+      null,
+      true
+    ],
+    "wall": 55,
+    "source": 2,
+    "hu": false
+  },
+  "example-2": {
+    "scene": "牌桌",
+    "hand": "7m8m9m3p3p7p3z",
+    "groups": "6666s222p",
+    "locked": false,
+    "opened": [
+      0,
+      0,
+      1
+    ],
+    "exposed": [
+      "",
+      "",
+      "444s"
+    ],
+    "rivers": [
+      "9s1p2s",
+      "2z1s5z8p5p",
+      "1p2z4z3z8p2m"
+    ],
+    "public": "2s3m5s8p8m",
+    "offer": "3p",
+    "ready": [
+      null,
+      null,
+      null
+    ],
+    "wall": 62,
+    "source": 0,
+    "hu": false
+  }
+}
