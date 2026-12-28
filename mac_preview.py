@@ -369,7 +369,10 @@ class Preview(QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle('扣点研习室 · 界面预览')
-        self.setWindowFlags(Qt.WindowType.Window|Qt.WindowType.FramelessWindowHint|
+        # Windows 的 Qt 平台插件在普通顶层窗口显示时会调用 Direct3DCreate9
+        # 查询显卡。无父窗口的非模态 Dialog 可绕过此路径，保留自绘窗口按钮。
+        kind=Qt.WindowType.Dialog if sys.platform=='win32' else Qt.WindowType.Window
+        self.setWindowFlags(kind|Qt.WindowType.FramelessWindowHint|
                             Qt.WindowType.WindowMinMaxButtonsHint)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.resize(1110,720)

@@ -18,7 +18,7 @@ from dojo import (ROOT, Book, Lesson, PengLesson, MeldLesson, KongLesson, KONG, 
 from paired_draws import PairedDraws
 from training import practice
 
-VERSION='0.2.0-alpha.1'
+VERSION='0.2.0-alpha.2'
 SEATS=('自己','下家','对家','上家')
 ACTIONS=('碰或过','开杠判断','碰杠过','实局选题')
 ICONS.update({

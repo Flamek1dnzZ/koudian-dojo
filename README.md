@@ -1,8 +1,8 @@
 # 扣点研习室 · Koudian Dojo
 
-## [⬇ 直接下载 Windows x64 版 EXE（38.5 MB）](https://github.com/Flamek1dnzZ/koudian-dojo/releases/download/v0.2.0-alpha.1/KoudianDojo-v0.2.0-alpha.1-windows-x64.exe)
+## [⬇ 直接下载 Windows x64 版 EXE](https://github.com/Flamek1dnzZ/koudian-dojo/releases/download/v0.2.0-alpha.2/KoudianDojo-v0.2.0-alpha.2-windows-x64.exe)
 
-**双击运行，免装 Python，支持离线练习。** 测试版尚未签名。 [v0.2.0-alpha.1 版本说明与 SHA-256](https://github.com/Flamek1dnzZ/koudian-dojo/releases/tag/v0.2.0-alpha.1)
+**双击运行，免装 Python，支持离线练习。** 测试版尚未签名。 [v0.2.0-alpha.2 启动修复与 SHA-256](https://github.com/Flamek1dnzZ/koudian-dojo/releases/tag/v0.2.0-alpha.2)
 
 扣点研习室是一款山西扣点麻将练习与复盘工具。你可以从 16,758 道题中挑选局面，也可以手动录入自己打过的一手牌。
 

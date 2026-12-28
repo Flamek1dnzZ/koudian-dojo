@@ -28,6 +28,10 @@ def run(app, Studio, database):
             w=Studio(book)
             w.show()
             app.processEvents()
+            if sys.platform=='win32':
+                from qt_api import Qt
+                assert w.windowType()==Qt.WindowType.Dialog and not w.isModal()
+            assert all(k in w.navigation for k in ('一局对练','导入牌局','错题重练','复盘记录'))
             assert w.key=='连续新题' and len(w.bank_rows)==16758
             assert all(face(t,50).width()==100 for t in range(34))
             for key in TRACKS:
