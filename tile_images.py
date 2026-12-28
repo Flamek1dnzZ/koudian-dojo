@@ -20,7 +20,10 @@ def faces():
 def tile(i, width):
     if render_tile is not None:
         image = render_tile(i, width)
-        return Image.frombytes('RGBA', (width, image.height()), image.constBits().asstring(image.sizeInBytes()))
+        pixels=image.constBits()
+        if hasattr(pixels,'setsize'):  # PyQt6 的 sip.voidptr 默认不知道缓冲长度
+            pixels.setsize(image.sizeInBytes())
+        return Image.frombytes('RGBA', (width, image.height()), bytes(pixels))
     height = round(width * 1.39)
     block = Image.new('RGBA', (width, height + 3))
     pen = ImageDraw.Draw(block)

@@ -23,6 +23,9 @@
 !/evaluate_policy.py
 !/koudian.py
 !/mac_preview.py
+!/qt_api.py
+!/studio_qt.py
+!/check_studio.py
 !/paired_draws.py
 !/replay_miner.py
 !/route_review.py

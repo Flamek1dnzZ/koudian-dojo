@@ -2,9 +2,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from PyQt6.QtCore import QRectF, Qt
-from PyQt6.QtGui import QColor, QImage, QPainter
-from PyQt6.QtSvg import QSvgRenderer
+from qt_api import QRectF, Qt, QColor, QImage, QPainter, QSvgRenderer
 
 ART=Path(__file__).resolve().parent/'third_party'/'riichi-mahjong-tiles'
 NAMES=tuple(f'{s}{n}' for s in ('Man','Pin','Sou') for n in range(1,10))+(

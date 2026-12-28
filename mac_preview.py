@@ -1,14 +1,13 @@
-"""独立的 PyQt6 研习室预览。只读练习题，不启动识别或写入答题库。"""
+"""Qt 研习室共用牌桌和只读练习入口。"""
 import os
 import sys
 from functools import lru_cache
 from pathlib import Path
 
-from PyQt6.QtCore import Qt, QSize, QRectF
-from PyQt6.QtGui import QColor, QFont, QFontDatabase, QFontMetrics, QIcon, QPainter, QPixmap, QLinearGradient
-from PyQt6.QtSvg import QSvgRenderer
-from PyQt6.QtWidgets import (QApplication, QComboBox, QFrame, QHBoxLayout, QLabel, QLayout, QPushButton,
-                            QScrollArea, QSizeGrip, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget)
+from qt_api import (Qt, QSize, QRectF, QColor, QFont, QFontDatabase, QFontMetrics, QIcon,
+                    QPainter, QPixmap, QLinearGradient, QSvgRenderer, QApplication, QComboBox,
+                    QFrame, QHBoxLayout, QLabel, QLayout, QPushButton, QScrollArea, QSizeGrip,
+                    QSizePolicy, QStackedWidget, QVBoxLayout, QWidget)
 
 from vector_tiles import render_tile
 from core import name, parse
@@ -103,7 +102,7 @@ class Traffic(Title):
         line=row(self,8)
         line.setContentsMargins(10,0,0,0)
         self.dots=[]
-        for color,sign,title,call in [('#ff6058','×','关闭预览',window.close),
+        for color,sign,title,call in [('#ff6058','×','关闭窗口',window.close),
                                       ('#ffbd44','−','最小化',window.showMinimized),
                                       ('#28c840','+','最大化或还原',window.zoom)]:
             b=button('',call)
@@ -417,24 +416,7 @@ class Preview(QWidget):
         for key,steps in self.courses.items():
             self.themes[key]=(TRACKS[key].title,len(steps))
         self.themes['随机起手']=('随机起手',None)
-        nav.addSpacing(15)
-        self.guide=button('   新手规则',self.open_rules)
-        self.guide.setIconSize(QSize(19,19))
-        self.guide.setFixedHeight(40)
-        nav.addWidget(self.guide)
-        for key,(title,_) in self.themes.items():
-            if key in ('牌效','随机起手'):
-                nav.addSpacing(14)
-                nav.addWidget(text('   专项训练' if key=='牌效' else '   自由练习',12,GRAY,True))
-                nav.addSpacing(3)
-            b=button('   '+title,lambda k=key:self.enter(k))
-            b.setFixedHeight(40)
-            b.setIconSize(QSize(19,19))
-            nav.addWidget(b)
-            self.navigation[key]=b
-        nav.addStretch()
-        nav.addWidget(text('   本地预览',13,TEAL,True))
-        nav.addWidget(text('   不计入练习成绩',12,GRAY))
+        self.sidebar(nav)
         main=QFrame()
         main.setObjectName('main')
         main.setStyleSheet('#main {background:#fcfdfd;border:1px solid #dadfe1;border-left:0;border-top-right-radius:15px;border-bottom-right-radius:15px;}')
@@ -459,6 +441,8 @@ class Preview(QWidget):
             b.setToolTip(title)
             b.setFixedSize(28,28)
             tools.addWidget(b)
+        self.forward=b
+        self.tools=tools
         self.crumb=text('',14,GRAY)
         tools.addSpacing(9)
         tools.addWidget(self.crumb)
@@ -483,7 +467,10 @@ class Preview(QWidget):
         divider.setStyleSheet('background:#e6ebec;')
         layout.addWidget(divider)
         head=row()
-        head.addWidget(text('这一手，你会打哪张？',26,INK,True))
+        self.title=text('这一手，你会打哪张？',26,INK,True)
+        head.addWidget(self.title)
+        self.move_bar=row(None,6)
+        head.addLayout(self.move_bar)
         head.addStretch()
         self.next_button=button('下一题    →',lambda:self.step(1))
         self.next_button.setFixedSize(102,38)
@@ -522,6 +509,7 @@ class Preview(QWidget):
         analysis=row()
         analysis.addWidget(self.heading)
         analysis.addStretch()
+        self.analysis=analysis
         self.details=button('进张与风险详解    →',self.open_details)
         self.details.setStyleSheet('color:#087864;font-weight:bold;font-size:14px;padding:2px 6px;')
         analysis.addWidget(self.details)
@@ -536,7 +524,30 @@ class Preview(QWidget):
         self.reason.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Minimum)
         layout.addWidget(self.reason)
         self.grip=QSizeGrip(self)
+        self.start()
+
+    def start(self):
         self.load('分级题库' if self.deck else '攻防',0)
+
+    def sidebar(self,nav):
+        nav.addSpacing(15)
+        self.guide=button('   新手规则',self.open_rules)
+        self.guide.setIconSize(QSize(19,19))
+        self.guide.setFixedHeight(40)
+        nav.addWidget(self.guide)
+        for key,(title,_) in self.themes.items():
+            if key in ('牌效','随机起手'):
+                nav.addSpacing(14)
+                nav.addWidget(text('   专项训练' if key=='牌效' else '   自由练习',12,GRAY,True))
+                nav.addSpacing(3)
+            b=button('   '+title,lambda k=key:self.enter(k))
+            b.setFixedHeight(40)
+            b.setIconSize(QSize(19,19))
+            nav.addWidget(b)
+            self.navigation[key]=b
+        nav.addStretch()
+        nav.addWidget(text('   本地预览',13,TEAL,True))
+        nav.addWidget(text('   不计入练习成绩',12,GRAY))
 
     def resizeEvent(self,event):
         self.grip.move(self.width()-20,self.height()-20)
@@ -636,6 +647,9 @@ class Preview(QWidget):
         self.number.setText(f'第 {n+1:02d} 题'+(f'   /   {count:,}' if count else ''))
         self.prev.setEnabled(n>0)
         self.highlight(key)
+        self.show_hand(key)
+
+    def show_hand(self,key):
         s=self.lesson.state
         clear(self.rivers)
         clear(self.mine)
@@ -650,8 +664,8 @@ class Preview(QWidget):
             col.setSpacing(5)
             namebar=row(None,10)
             namebar.addWidget(text(seat,14,'white',True))
-            on=s['ready'][j]
-            namebar.addWidget(text('● 已听' if on else '未听',12,'#ffd280' if on else '#adcec9',on))
+            on=s.get('ready',[False]*3)[j]
+            namebar.addWidget(text('● 已听' if on else '待核' if on is None else '未听',12,'#ffd280' if on else '#adcec9',bool(on)))
             namebar.addStretch()
             col.addLayout(namebar)
             meld=s.get('exposed',['']*3)[j]
@@ -673,9 +687,9 @@ class Preview(QWidget):
         if s.get('groups'):
             self.mine.addWidget(text('碰杠  ',13,'#ffd280'))
             self.mini(self.mine,s['groups'],15)
-        self.mine.addWidget(text('我的弃牌   ',13,'#c5dfdb'))
+        self.mine.addWidget(text('其他明牌   ' if key=='导入牌局' else '我的弃牌   ',13,'#c5dfdb'))
         self.mini(self.mine,s.get('public',''),15 if s.get('groups') else 21)
-        self.wall.setText(f"余牌  {s['wall']} 张" if 'wall' in s else '手牌练习')
+        self.wall.setText(f"余牌  {s['wall']} 张" if s.get('wall') is not None else '余牌未知' if any(s.get('rivers',[])) else '手牌练习')
         self.hand.addStretch()
         for i,t in enumerate(self.lesson.hand):
             if i==13 and key=='随机起手':
@@ -728,6 +742,13 @@ class Preview(QWidget):
             return
         q=self.lesson
         self.heading.setText('打法对照   ·   '+('试打' if t!=self.pick else '通过' if q.correct(self.pick) else '再想一想'))
+        if len(q.choices)<2:
+            self.details.hide()
+            self.comparison=None
+            self.card('唯一选择    打'+name(t),'没有其他舍牌路线',t)
+            self.fit_cards()
+            self.reason.setText(q.explain(t))
+            return
         if t!=q.best:
             other,label=q.best,'综合首选'
         elif q.risk_alternative is not None:
@@ -774,7 +795,9 @@ class Preview(QWidget):
         col=QVBoxLayout()
         col.setSpacing(2)
         col.addWidget(text(title,15,TEAL,True))
-        col.addWidget(text(desc,13,GRAY))
+        description=text(desc,13,GRAY)
+        description.setWordWrap(True)
+        col.addWidget(description)
         line.addLayout(col,1)
         self.compare.addWidget(frame,1)
 
